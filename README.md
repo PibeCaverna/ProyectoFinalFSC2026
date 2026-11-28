@@ -11,3 +11,13 @@ El diseño del modulador se realizó de forma parámetrica, permitiendo modifica
 el tipo de modulación según la cantidad de bps presente en esta, luego, los
 parámetros se ajustan para obtener una constelación acorde, en torno al circulo
 unitario
+
+### Distribución OFDM
+Se implementó un distribuidor OFDM con IFFT y cyclic prefixer de las mismas
+carácterísticas qué el ejemplo de la documentación oficial, adaptado a los
+parámetros propuestos por la cátedra.  
+Notese qué la salida presenta un throttle para mantener la simulación estable,
+dicho throttle debe ser removido a la hora de usar un sink SDR.  
+Quedan para visualización del usuario la constelación de la modulación antes y
+depués de pasar por el alocador OFDM, que agrega los simbolos piloto, Además de
+el análisis temporal y frecuencial de las señales en fase y contrafase
