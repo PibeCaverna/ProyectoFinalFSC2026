@@ -34,3 +34,6 @@ señal modulada contenida en las subportadoras OFDM.
 Una vez recuperada la señal OFDM se recupera la señal modulada y se demodula 
 con un demodulador de constelación, el error nulo con bps en 2 y 4 indica que
 la señal recuperada (sin ruido) es exactamente igual a la señal generada.
+
+## Etapa 2+1: Simmulación del canal
+La simulación se pede observar en el archivo `TransceptorSimulado.grc`
