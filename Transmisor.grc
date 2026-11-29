@@ -368,7 +368,8 @@ blocks:
   parameters:
     affinity: ''
     alias: ''
-    comment: "Normaliza la IFFT, dado \nque el bloque de FFT no lo hace"
+    comment: "Normaliza la IFFT, dado \nque el bloque de FFT no lo hace\nTambi\xE9\
+      n permite modificar la \nganancia entre 0 y 1"
     const: gain_tx / n_uso**0.5
     maxoutbuf: '0'
     minoutbuf: '0'

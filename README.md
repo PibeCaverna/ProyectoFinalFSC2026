@@ -1,4 +1,4 @@
-# Trabajo Integrador Final FSC: Comunicación OFDM
+# Trabajo Integrador Final FSC: Transceptor OFDM
 Cricco, Nicolás  
 Falconieri Franco  
 Matone Bruno  
@@ -21,3 +21,6 @@ dicho throttle debe ser removido a la hora de usar un sink SDR.
 Quedan para visualización del usuario la constelación de la modulación antes y
 depués de pasar por el alocador OFDM, que agrega los simbolos piloto, Además de
 el análisis temporal y frecuencial de las señales en fase y contrafase
+
+## Etapa 2: Diseño del receptor
+El diseño del receptor se puede observar en el archivo `Receptor.grc`
