@@ -363,6 +363,40 @@ blocks:
     coordinate: [16, 224.0]
     rotation: 0
     state: enabled
+- name: blocks_char_to_float_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 752.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_1
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 808.0]
+    rotation: 0
+    state: enabled
 - name: blocks_keep_m_in_n_0
   id: blocks_keep_m_in_n
   parameters:
@@ -480,6 +514,24 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [360, 600.0]
+    rotation: 0
+    state: enabled
+- name: blocks_sub_xx_0
+  id: blocks_sub_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1248, 760.0]
     rotation: 0
     state: enabled
 - name: blocks_throttle2_0
@@ -679,12 +731,109 @@ blocks:
     nthreads: '1'
     shift: 'True'
     type: complex
-    window: ''
+    window: ()
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [536, 560.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '800'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_TAG
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '"packet_len"'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 752.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -791,16 +940,45 @@ blocks:
     coordinate: [8, 752.0]
     rotation: 0
     state: enabled
+- name: virtual_source_2
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: dato
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 752.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_3
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: dato_recuperado
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 808.0]
+    rotation: 0
+    state: enabled
 
 connections:
 - [analog_random_source_x_0, '0', blocks_stream_to_tagged_stream_0, '0']
 - [analog_random_source_x_0, '0', virtual_sink_4, '0']
+- [blocks_char_to_float_0, '0', blocks_sub_xx_0, '0']
+- [blocks_char_to_float_1, '0', blocks_sub_xx_0, '1']
 - [blocks_keep_m_in_n_0, '0', blocks_stream_to_vector_0, '0']
 - [blocks_multiply_const_vxx_0, '0', blocks_throttle2_0, '0']
 - [blocks_repack_bits_bb_0, '0', digital_constellation_encoder_bc_0, '0']
 - [blocks_repack_bits_bb_1, '0', virtual_sink_2, '0']
 - [blocks_stream_to_tagged_stream_0, '0', blocks_repack_bits_bb_0, '0']
 - [blocks_stream_to_vector_0, '0', fft_vxx_1, '0']
+- [blocks_sub_xx_0, '0', qtgui_time_sink_x_1, '0']
 - [blocks_throttle2_0, '0', virtual_sink_1, '0']
 - [digital_constellation_decoder_cb_0, '0', blocks_repack_bits_bb_1, '0']
 - [digital_constellation_encoder_bc_0, '0', virtual_sink_0, '0']
@@ -814,6 +992,8 @@ connections:
 - [virtual_source_0, '0', digital_ofdm_carrier_allocator_cvc_0, '0']
 - [virtual_source_0_0, '0', blocks_keep_m_in_n_0, '0']
 - [virtual_source_1, '0', digital_constellation_decoder_cb_0, '0']
+- [virtual_source_2, '0', blocks_char_to_float_0, '0']
+- [virtual_source_3, '0', blocks_char_to_float_1, '0']
 
 metadata:
   file_format: 1

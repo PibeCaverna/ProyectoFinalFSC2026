@@ -24,3 +24,13 @@ el análisis temporal y frecuencial de las señales en fase y contrafase
 
 ## Etapa 2: Diseño del receptor
 El diseño del receptor se puede observar en el archivo `Receptor.grc`
+
+### Reconstrucción OFDM
+Se implementó el procesamiento de datos de entrada a vectores paralelos, que
+luego pasan a dominio frecuencial mediante la fft, para después reconstruir la
+señal modulada contenida en las subportadoras OFDM.
+
+### Reconstrucción del dato
+Una vez recuperada la señal OFDM se recupera la señal modulada y se demodula 
+con un demodulador de constelación, el error nulo con bps en 2 y 4 indica que
+la señal recuperada (sin ruido) es exactamente igual a la señal generada.
