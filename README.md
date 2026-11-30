@@ -35,5 +35,11 @@ Una vez recuperada la señal OFDM se recupera la señal modulada y se demodula
 con un demodulador de constelación, el error nulo con bps en 2 y 4 indica que
 la señal recuperada (sin ruido) es exactamente igual a la señal generada.
 
-## Etapa 2+1: Simmulación del canal
+## Etapa 2+1: Simulación del canal
 La simulación se pede observar en el archivo `TransceptorSimulado.grc`
+
+### Prueba con  ruido
+Luego de ajustar el transceptor para que use un ecualizador que no decida el
+valor recibid se midió respuesta al ruido (sin modelo de canal). Luego se 
+evaluó
+la SNR con distintas ganancias de transmisor y distintos niveles de ruido

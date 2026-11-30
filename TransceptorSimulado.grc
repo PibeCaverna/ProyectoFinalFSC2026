@@ -11,7 +11,7 @@ options:
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: tranceptor_sym
+    id: untitled
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -22,7 +22,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: "Simulaci\xF3n del transceptor"
+    title: Not titled yet
     window_size: (1000,1000)
   states:
     bus_sink: false
@@ -43,7 +43,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [160, 80.0]
+    coordinate: [160, 88.0]
     rotation: 0
     state: enabled
 - name: carriers_uso
@@ -55,7 +55,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [8, 96.0]
+    coordinate: [8, 104.0]
     rotation: 0
     state: enabled
 - name: const_pts
@@ -68,7 +68,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [328, 80.0]
+    coordinate: [328, 88.0]
     rotation: 0
     state: enabled
 - name: constelacion
@@ -88,7 +88,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1096, 224.0]
+    coordinate: [1096, 236.0]
     rotation: 0
     state: enabled
 - name: dato_idx
@@ -100,7 +100,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [880, 8.0]
+    coordinate: [880, 16.0]
     rotation: 0
     state: enabled
 - name: eje_discreto
@@ -112,7 +112,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1024, 8.0]
+    coordinate: [1024, 16.0]
     rotation: 0
     state: enabled
 - name: fftn
@@ -124,7 +124,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [248, 8.0]
+    coordinate: [248, 16.0]
     rotation: 0
     state: enabled
 - name: frf
@@ -136,14 +136,14 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [616, 8.0]
+    coordinate: [616, 16.0]
     rotation: 0
     state: enabled
 - name: gain_tx
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 3,0,1,2
+    gui_hint: ''
     label: Amplitud TX (RMS)
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -157,7 +157,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1328, 8.0]
+    coordinate: [1328, 16.0]
     rotation: 0
     state: enabled
 - name: mitad
@@ -169,7 +169,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 80.0]
+    coordinate: [576, 88.0]
     rotation: 0
     state: enabled
 - name: n_ofdm_sym
@@ -181,7 +181,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [784, 8.0]
+    coordinate: [784, 16.0]
     rotation: 0
     state: enabled
 - name: n_uso
@@ -193,7 +193,28 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [504, 80.0]
+    coordinate: [504, 88.0]
+    rotation: 0
+    state: enabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Amplitud Ruido
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.01'
+    stop: '1'
+    value: '0.25'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 16.0]
     rotation: 0
     state: enabled
 - name: palabras
@@ -205,7 +226,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1136, 80.0]
+    coordinate: [1136, 88.0]
     rotation: 0
     state: enabled
 - name: palabras_pares
@@ -218,7 +239,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1176, 8.0]
+    coordinate: [1176, 16.0]
     rotation: 0
     state: enabled
 - name: pam
@@ -230,7 +251,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [224, 80.0]
+    coordinate: [224, 88.0]
     rotation: 0
     state: enabled
 - name: paqueten
@@ -242,7 +263,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [696, 8.0]
+    coordinate: [696, 16.0]
     rotation: 0
     state: enabled
 - name: paso_piloto
@@ -254,7 +275,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [648, 80.0]
+    coordinate: [648, 88.0]
     rotation: 0
     state: enabled
 - name: piloto_idx
@@ -267,7 +288,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [744, 80.0]
+    coordinate: [744, 88.0]
     rotation: 0
     state: enabled
 - name: piloto_valores
@@ -279,7 +300,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [864, 80.0]
+    coordinate: [864, 88.0]
     rotation: 0
     state: enabled
 - name: pn_bit
@@ -292,7 +313,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [968, 80.0]
+    coordinate: [968, 88.0]
     rotation: 0
     state: enabled
 - name: prefixsamples
@@ -304,7 +325,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [512, 8.0]
+    coordinate: [512, 16.0]
     rotation: 0
     state: enabled
 - name: samp_rate
@@ -316,7 +337,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [160, 8.0]
+    coordinate: [160, 16.0]
     rotation: 0
     state: enabled
 - name: subcarryn
@@ -328,7 +349,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [320, 8.0]
+    coordinate: [320, 16.0]
     rotation: 0
     state: enabled
 - name: subcarrypilon
@@ -340,7 +361,26 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [408, 8.0]
+    coordinate: [408, 16.0]
+    rotation: 0
+    state: enabled
+- name: analog_noise_source_x_0
+  id: analog_noise_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: noise_amp
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_type: analog.GR_GAUSSIAN
+    seed: '0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1256, 472.0]
     rotation: 0
     state: enabled
 - name: analog_random_source_x_0
@@ -360,7 +400,59 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 224.0]
+    coordinate: [16, 232.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1504, 456.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 760.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_1
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 816.0]
     rotation: 0
     state: enabled
 - name: blocks_keep_m_in_n_0
@@ -379,7 +471,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [192, 704.0]
+    coordinate: [200, 584.0]
     rotation: 0
     state: enabled
 - name: blocks_multiply_const_vxx_0
@@ -398,7 +490,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [888, 432.0]
+    coordinate: [888, 440.0]
     rotation: 0
     state: enabled
 - name: blocks_repack_bits_bb_0
@@ -418,7 +510,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [488, 240.0]
+    coordinate: [488, 248.0]
     rotation: 0
     state: enabled
 - name: blocks_repack_bits_bb_1
@@ -438,7 +530,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [432, 848.0]
+    coordinate: [424, 752.0]
     rotation: 0
     state: enabled
 - name: blocks_stream_to_tagged_stream_0
@@ -459,7 +551,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [192, 240.0]
+    coordinate: [192, 248.0]
     rotation: 0
     state: enabled
 - name: blocks_stream_to_vector_0
@@ -479,7 +571,25 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [352, 728.0]
+    coordinate: [360, 608.0]
+    rotation: 0
+    state: enabled
+- name: blocks_sub_xx_0
+  id: blocks_sub_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1248, 768.0]
     rotation: 0
     state: enabled
 - name: blocks_throttle2_0
@@ -500,28 +610,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1072, 424.0]
-    rotation: 0
-    state: enabled
-- name: channels_channel_model_0
-  id: channels_channel_model
-  parameters:
-    affinity: ''
-    alias: ''
-    block_tags: 'False'
-    comment: ''
-    epsilon: '1.0'
-    freq_offset: '0.0'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    noise_voltage: '0.0'
-    seed: '0'
-    taps: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [240, 552.0]
+    coordinate: [1072, 432.0]
     rotation: 0
     state: enabled
 - name: digital_constellation_decoder_cb_0
@@ -537,7 +626,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 856.0]
+    coordinate: [200, 760.0]
     rotation: 0
     state: enabled
 - name: digital_constellation_encoder_bc_0
@@ -553,7 +642,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [712, 248.0]
+    coordinate: [712, 256.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_carrier_allocator_cvc_0
@@ -575,7 +664,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [240, 384.0]
+    coordinate: [240, 388.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_chanest_vcvc_0
@@ -597,7 +686,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [736, 696.0]
+    coordinate: [744, 576.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_cyclic_prefixer_0
@@ -616,7 +705,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [672, 416.0]
+    coordinate: [672, 424.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_frame_equalizer_vcvc_0
@@ -627,8 +716,8 @@ blocks:
     comment: "Separa portadoras y clasifica pilotos\nCorrige fases y ganancias para\
       \ aproximar\na la constelaci\xF3n"
     cp_len: prefixsamples
-    equalizer: digital.ofdm_equalizer_simpledfe(fftn, constelacion.base(), (dato_idx,),
-      (piloto_idx,), (piloto_valores,))
+    equalizer: digital.ofdm_equalizer_static(fftn, (dato_idx,), (piloto_idx,), (piloto_valores,),
+      0, True)
     fft_len: fftn
     fixed_frame_len: n_ofdm_sym
     len_tag_key: '"rx_frame_len"'
@@ -639,7 +728,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1000, 680.0]
+    coordinate: [1008, 560.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_serializer_vcc_0
@@ -663,7 +752,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1216, 704.0]
+    coordinate: [1224, 584.0]
     rotation: 0
     state: enabled
 - name: fft_vxx_0
@@ -684,7 +773,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [456, 400.0]
+    coordinate: [456, 408.0]
     rotation: 0
     state: enabled
 - name: fft_vxx_1
@@ -705,7 +794,196 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [528, 688.0]
+    coordinate: [536, 568.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'False'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 848.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '800'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_TAG
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '"packet_len"'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 760.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -718,7 +996,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [944, 248.0]
+    coordinate: [944, 256.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_1
@@ -731,7 +1009,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1232, 432.0]
+    coordinate: [1624, 464.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_2
@@ -744,7 +1022,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [632, 856.0]
+    coordinate: [624, 760.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_3
@@ -757,7 +1035,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1432, 720.0]
+    coordinate: [1440, 600.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_4
@@ -770,21 +1048,8 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 336.0]
+    coordinate: [16, 344.0]
     rotation: 180
-    state: enabled
-- name: virtual_sink_5
-  id: virtual_sink
-  parameters:
-    alias: ''
-    comment: ''
-    stream_id: senal_dist
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [464, 592.0]
-    rotation: 0
     state: enabled
 - name: virtual_source_0
   id: virtual_source
@@ -796,7 +1061,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 432.0]
+    coordinate: [16, 440.0]
     rotation: 0
     state: enabled
 - name: virtual_source_0_0
@@ -809,7 +1074,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 592.0]
+    coordinate: [16, 600.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1
@@ -822,7 +1087,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 856.0]
+    coordinate: [8, 760.0]
     rotation: 0
     state: enabled
 - name: virtual_source_2
@@ -830,26 +1095,43 @@ blocks:
   parameters:
     alias: ''
     comment: ''
-    stream_id: senal_dist
+    stream_id: dato
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 720.0]
+    coordinate: [840, 760.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_3
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: dato_recuperado
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 816.0]
     rotation: 0
     state: enabled
 
 connections:
+- [analog_noise_source_x_0, '0', blocks_add_xx_0, '1']
 - [analog_random_source_x_0, '0', blocks_stream_to_tagged_stream_0, '0']
 - [analog_random_source_x_0, '0', virtual_sink_4, '0']
+- [blocks_add_xx_0, '0', virtual_sink_1, '0']
+- [blocks_char_to_float_0, '0', blocks_sub_xx_0, '0']
+- [blocks_char_to_float_1, '0', blocks_sub_xx_0, '1']
 - [blocks_keep_m_in_n_0, '0', blocks_stream_to_vector_0, '0']
 - [blocks_multiply_const_vxx_0, '0', blocks_throttle2_0, '0']
 - [blocks_repack_bits_bb_0, '0', digital_constellation_encoder_bc_0, '0']
 - [blocks_repack_bits_bb_1, '0', virtual_sink_2, '0']
 - [blocks_stream_to_tagged_stream_0, '0', blocks_repack_bits_bb_0, '0']
 - [blocks_stream_to_vector_0, '0', fft_vxx_1, '0']
-- [blocks_throttle2_0, '0', virtual_sink_1, '0']
-- [channels_channel_model_0, '0', virtual_sink_5, '0']
+- [blocks_sub_xx_0, '0', qtgui_time_sink_x_1, '0']
+- [blocks_throttle2_0, '0', blocks_add_xx_0, '0']
 - [digital_constellation_decoder_cb_0, '0', blocks_repack_bits_bb_1, '0']
 - [digital_constellation_encoder_bc_0, '0', virtual_sink_0, '0']
 - [digital_ofdm_carrier_allocator_cvc_0, '0', fft_vxx_0, '0']
@@ -860,9 +1142,11 @@ connections:
 - [fft_vxx_0, '0', digital_ofdm_cyclic_prefixer_0, '0']
 - [fft_vxx_1, '0', digital_ofdm_chanest_vcvc_0, '0']
 - [virtual_source_0, '0', digital_ofdm_carrier_allocator_cvc_0, '0']
-- [virtual_source_0_0, '0', channels_channel_model_0, '0']
+- [virtual_source_0_0, '0', blocks_keep_m_in_n_0, '0']
 - [virtual_source_1, '0', digital_constellation_decoder_cb_0, '0']
-- [virtual_source_2, '0', blocks_keep_m_in_n_0, '0']
+- [virtual_source_1, '0', qtgui_const_sink_x_0, '0']
+- [virtual_source_2, '0', blocks_char_to_float_0, '0']
+- [virtual_source_3, '0', blocks_char_to_float_1, '0']
 
 metadata:
   file_format: 1
