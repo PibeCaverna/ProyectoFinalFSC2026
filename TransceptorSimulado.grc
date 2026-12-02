@@ -143,7 +143,7 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: ''
+    gui_hint: 2,0,1,3
     label: Ganancia Receptor
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -164,7 +164,7 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: ''
+    gui_hint: 1,0,1,3
     label: Amplitud TX (RMS)
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -221,7 +221,7 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: ''
+    gui_hint: 0,0,1,3
     label: Amplitud Ruido
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -456,7 +456,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1056, 880.0]
+    coordinate: [1040, 912.0]
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_1
@@ -473,7 +473,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1056, 936.0]
+    coordinate: [1040, 968.0]
     rotation: 0
     state: enabled
 - name: blocks_keep_m_in_n_0
@@ -569,7 +569,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [432, 880.0]
+    coordinate: [432, 888.0]
     rotation: 0
     state: enabled
 - name: blocks_stream_to_tagged_stream_0
@@ -628,7 +628,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1256, 896.0]
+    coordinate: [1240, 928.0]
     rotation: 0
     state: enabled
 - name: blocks_throttle2_0
@@ -665,7 +665,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 888.0]
+    coordinate: [208, 896.0]
     rotation: 0
     state: enabled
 - name: digital_constellation_encoder_bc_0
@@ -902,7 +902,7 @@ blocks:
     color9: '"dark green"'
     comment: ''
     grid: 'False'
-    gui_hint: ''
+    gui_hint: 5,0,7,6
     label1: "Constelaci\xF3n de entrada"
     label10: ''
     label2: "Constelaci\xF3n de salida"
@@ -962,7 +962,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [624, 968.0]
+    coordinate: [624, 976.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0
@@ -995,12 +995,12 @@ blocks:
     color8: '"dark red"'
     color9: '"dark green"'
     comment: ''
-    ctrlpanel: 'True'
+    ctrlpanel: 'False'
     fc: '0'
     fftsize: '1024'
     freqhalf: 'True'
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 0,3,5,9
     label: Relative Gain
     label1: "Se\xF1al Transmitida"
     label10: ''''''
@@ -1015,7 +1015,7 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '""'
+    name: Respuesta en frecuencia
     nconnections: '2'
     norm_window: 'False'
     showports: 'False'
@@ -1043,7 +1043,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1200, 1008.0]
+    coordinate: [1184, 1040.0]
     rotation: 0
     state: enabled
 - name: qtgui_number_sink_0
@@ -1075,8 +1075,8 @@ blocks:
     factor8: '1'
     factor9: '1'
     graph_type: qtgui.NUM_GRAPH_NONE
-    gui_hint: ''
-    label1: Bit Error Rate
+    gui_hint: 3,0,2,3
+    label1: log10(ber)
     label10: ''
     label2: ''
     label3: ''
@@ -1088,7 +1088,7 @@ blocks:
     label9: ''
     max: '0'
     min: '-7'
-    name: ''
+    name: BER
     nconnections: '1'
     type: float
     unit1: ''
@@ -1106,7 +1106,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1376, 584.0]
+    coordinate: [1376, 576.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_1
@@ -1140,7 +1140,7 @@ blocks:
     ctrlpanel: 'False'
     entags: 'False'
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 5,6,7,6
     label1: Dato transmitido
     label10: Signal 10
     label2: Error
@@ -1203,7 +1203,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1400, 880.0]
+    coordinate: [1384, 912.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -1242,7 +1242,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [632, 888.0]
+    coordinate: [632, 896.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_3
@@ -1294,7 +1294,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 952.0]
+    coordinate: [208, 960.0]
     rotation: 0
     state: enabled
 - name: virtual_source_0
@@ -1333,7 +1333,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [944, 1000.0]
+    coordinate: [928, 1032.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1
@@ -1346,7 +1346,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 888.0]
+    coordinate: [16, 896.0]
     rotation: 0
     state: enabled
 - name: virtual_source_2
@@ -1359,7 +1359,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [840, 880.0]
+    coordinate: [824, 912.0]
     rotation: 0
     state: enabled
 - name: virtual_source_3
@@ -1372,7 +1372,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [840, 936.0]
+    coordinate: [824, 968.0]
     rotation: 0
     state: enabled
 - name: virtual_source_3_0
@@ -1411,7 +1411,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [944, 1056.0]
+    coordinate: [928, 1088.0]
     rotation: 0
     state: enabled
 - name: virtual_source_5
@@ -1424,7 +1424,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 1016.0]
+    coordinate: [360, 1024.0]
     rotation: 0
     state: enabled
 - name: virtual_source_6
@@ -1437,7 +1437,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 952.0]
+    coordinate: [360, 960.0]
     rotation: 0
     state: enabled
 - name: virtual_source_7
