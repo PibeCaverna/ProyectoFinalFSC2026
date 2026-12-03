@@ -54,4 +54,4 @@ SDR, solo para encontrarse con ruido puro, luego de agregar un retardo de
 muestras se logró un semblante de sincronismo, fragil pero funcional.
 Dicho esto, el sincronismo era temporal y requería ajustes constantes, dejando
 en evidencia la necesidad de un mecanismo de control de sincronismo  
-![Primer prueba](261202162348_PrimerPrueba_SDR1.png)
+![Primer prueba](Screenshots/261202162348_PrimerPrueba_SDR1.png)
