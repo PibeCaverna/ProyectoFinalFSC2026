@@ -41,5 +41,17 @@ La simulación se pede observar en el archivo `TransceptorSimulado.grc`
 ### Prueba con  ruido
 Luego de ajustar el transceptor para que use un ecualizador que no decida el
 valor recibid se midió respuesta al ruido (sin modelo de canal). Luego se 
-evaluó
-la SNR con distintas ganancias de transmisor y distintos niveles de ruido
+evaluó la SNR con distintas ganancias de transmisor y distintos niveles de 
+ruido
+
+## Etapa 3: Prueba experimental
+Se utilizo una copia del transceptor simulado, que se puede examinar en 
+`Transceptor_SDR.grc`
+
+### Primer Prueba, problemas de sincronización
+Se realizó una primer prueba, empleando el transmisor y receptor de un mismo
+SDR, solo para encontrarse con ruido puro, luego de agregar un retardo de 
+muestras se logró un semblante de sincronismo, fragil pero funcional.
+Dicho esto, el sincronismo era temporal y requería ajustes constantes, dejando
+en evidencia la necesidad de un mecanismo de control de sincronismo  
+![Primer prueba](261202162348_PrimerPrueba_SDR1.png)
