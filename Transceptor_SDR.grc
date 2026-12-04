@@ -491,6 +491,23 @@ blocks:
     coordinate: [784, 1272.0]
     rotation: 0
     state: enabled
+- name: blocks_null_sink_0
+  id: blocks_null_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    bus_structure_sink: '[[0,],]'
+    comment: ''
+    num_inputs: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [896, 1424.0]
+    rotation: 0
+    state: enabled
 - name: blocks_repack_bits_bb_0
   id: blocks_repack_bits_bb
   parameters:
@@ -568,6 +585,24 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [1216, 840.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_0
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [720, 1424.0]
     rotation: 0
     state: enabled
 - name: digital_constellation_decoder_cb_0
@@ -1480,6 +1515,19 @@ blocks:
     coordinate: [232, 1064.0]
     rotation: 0
     state: enabled
+- name: virtual_source_8
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: sc_payload
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 1416.0]
+    rotation: 0
+    state: enabled
 
 connections:
 - [analog_frequency_modulator_fc_0, '0', blocks_multiply_xx_0, '1']
@@ -1497,6 +1545,7 @@ connections:
 - [blocks_repack_bits_bb_1, '0', virtual_sink_2, '0']
 - [blocks_stream_to_tagged_stream_0, '0', blocks_repack_bits_bb_0, '0']
 - [blocks_sub_xx_0, '0', qtgui_time_sink_x_1, '1']
+- [blocks_vector_to_stream_0, '0', blocks_null_sink_0, '0']
 - [digital_constellation_decoder_cb_0, '0', blocks_repack_bits_bb_1, '0']
 - [digital_constellation_encoder_bc_0, '0', virtual_sink_0, '0']
 - [digital_header_payload_demux_0, '0', virtual_sink_7, '0']
@@ -1526,6 +1575,7 @@ connections:
 - [virtual_source_5, '0', qtgui_const_sink_x_0, '1']
 - [virtual_source_6, '0', qtgui_const_sink_x_0, '0']
 - [virtual_source_7, '0', fec_ber_bf_0, '0']
+- [virtual_source_8, '0', blocks_vector_to_stream_0, '0']
 
 metadata:
   file_format: 1
