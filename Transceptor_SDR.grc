@@ -440,7 +440,7 @@ blocks:
     affinity: ''
     alias: ''
     comment: ''
-    delay: '0'
+    delay: fftn+prefixsamples
     maxoutbuf: '0'
     minoutbuf: '0'
     num_ports: '1'
@@ -625,7 +625,7 @@ blocks:
     alias: ''
     comment: ''
     guard_interval: prefixsamples
-    header_len: n_ofdm_sym+2
+    header_len: '2'
     header_padding: '0'
     items_per_symbol: fftn
     length_tag_key: '"frame_len"'
