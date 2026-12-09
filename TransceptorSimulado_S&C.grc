@@ -11,7 +11,7 @@ options:
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: Transceptor_SDR_sin_Pluto
+    id: TransceptorSimulado_SC
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -22,7 +22,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: Transceptor OFDM - canal simulado (sin Pluto)
+    title: Transceptor OFDM con S&C - canal simulado
     window_size: (1000,1000)
   states:
     bus_sink: false
@@ -68,6 +68,27 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [8, 112.0]
+    rotation: 0
+    state: enabled
+- name: cfo
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 12,0,1,6
+    label: CFO (Hz)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-50000'
+    step: '100'
+    stop: '50000'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1496, 440]
     rotation: 0
     state: enabled
 - name: const_pts
@@ -254,6 +275,27 @@ blocks:
     coordinate: [504, 80.0]
     rotation: 0
     state: enabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,0,1,3
+    label: Amplitud Ruido
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.001'
+    stop: '0.5'
+    value: '0.025'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1496, 360]
+    rotation: 0
+    state: enabled
 - name: palabras
   id: variable
   parameters:
@@ -375,6 +417,18 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [512, 8.0]
+    rotation: 0
+    state: enabled
+- name: retardo_inicio
+  id: variable
+  parameters:
+    comment: ''
+    value: '437'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1496, 520]
     rotation: 0
     state: enabled
 - name: samp_rate
@@ -644,7 +698,7 @@ blocks:
   parameters:
     affinity: ''
     alias: ''
-    comment: ''
+    comment: "Limita la simulaci\xF3n a tiempo real"
     ignoretag: 'True'
     limit: auto
     maximum: '0.1'
@@ -657,7 +711,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1150, 300]
+    coordinate: [176, 1680]
     rotation: 0
     state: enabled
 - name: blocks_uchar_to_float_0
@@ -746,6 +800,148 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [232, 1184]
+    rotation: 0
+    state: enabled
+- name: canal_cfo
+  id: blocks_rotator_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'CFO: diferencia de osciladores
+
+      entre TX y RX (la corrige el S&C)'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    phase_inc: 2*math.pi*cfo/samp_rate
+    tag_inc_update: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1008, 1680]
+    rotation: 0
+    state: enabled
+- name: canal_ganancia_rx
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Ganancia del receptor
+    const: gain_rx
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 1688]
+    rotation: 0
+    state: enabled
+- name: canal_multicamino
+  id: interp_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Canal multicamino
+
+      (igual que TransceptorSimulado)'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: '[1,0.2,+0.3j,0.1]'
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [776, 1680]
+    rotation: 0
+    state: enabled
+- name: canal_retardo
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Retardo de arranque: el RX
+
+      empieza en un instante arbitrario
+
+      (lo tiene que encontrar el S&C)'
+    delay: retardo_inicio
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    showports: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [584, 1680]
+    rotation: 0
+    state: enabled
+- name: canal_ruido
+  id: analog_noise_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: noise_amp
+    comment: Ruido AWGN (slider noise_amp)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_type: analog.GR_GAUSSIAN
+    seed: '0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1008, 1816]
+    rotation: 0
+    state: enabled
+- name: canal_sin_tags
+  id: blocks_tag_gate
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Borra las etiquetas del TX: en el aire
+
+      no viajan (sin esto el parser lee el
+
+      packet_len=880 del CP y rompe el demux)'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    propagate_tags: 'False'
+    single_key: '""'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 1680]
+    rotation: 0
+    state: enabled
+- name: canal_suma
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 1688]
     rotation: 0
     state: enabled
 - name: digital_chunks_to_symbols_xx_0
@@ -911,10 +1107,11 @@ blocks:
     affinity: ''
     alias: ''
     comment: "Separa portadoras y clasifica pilotos\nCorrige fases y ganancias para\
-      \ aproximar\na la constelaci\xF3n"
+      \ aproximar\na la constelaci\xF3n\nsimpledfe con salida suave: corrige el giro\
+      \ de fase\nque deja el CFO residual del S&C a lo largo de la trama"
     cp_len: prefixsamples
-    equalizer: digital.ofdm_equalizer_static(fftn, (dato_idx,), (piloto_idx,), (piloto_valores,),
-      1, True)
+    equalizer: digital.ofdm_equalizer_simpledfe(fftn, constelacion.base(), (dato_idx,),
+      (piloto_idx,), (piloto_valores,), 1, 0.1, True, True)
     fft_len: fftn
     fixed_frame_len: '0'
     len_tag_key: '"frame_len"'
@@ -1137,12 +1334,31 @@ blocks:
   parameters:
     alias: ''
     comment: ''
-    imports: import random
+    imports: 'import random
+
+      import math'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [1496, 8]
+    rotation: 0
+    state: enabled
+- name: medicion_evm
+  id: digital_meas_evm_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    cons: constelacion
+    maxoutbuf: '0'
+    meas_type: digital.evm_measurement_t.EVM_PERCENT
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [232, 1920]
     rotation: 0
     state: enabled
 - name: qtgui_const_sink_x_0
@@ -1444,6 +1660,69 @@ blocks:
     coordinate: [952, 1176]
     rotation: 0
     state: enabled
+- name: qtgui_number_sink_evm
+  id: qtgui_number_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    avg: '0'
+    color1: ("white", "black")
+    color10: ("black", "black")
+    color2: ("black", "black")
+    color3: ("black", "black")
+    color4: ("black", "black")
+    color5: ("black", "black")
+    color6: ("black", "black")
+    color7: ("black", "black")
+    color8: ("black", "black")
+    color9: ("black", "black")
+    comment: ''
+    factor1: '1'
+    factor10: '1'
+    factor2: '1'
+    factor3: '1'
+    factor4: '1'
+    factor5: '1'
+    factor6: '1'
+    factor7: '1'
+    factor8: '1'
+    factor9: '1'
+    graph_type: qtgui.NUM_GRAPH_NONE
+    gui_hint: 12,6,1,6
+    label1: EVM (%)
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    max: '100'
+    min: '0'
+    name: EVM
+    nconnections: '1'
+    type: float
+    unit1: ''
+    unit10: ''
+    unit2: ''
+    unit3: ''
+    unit4: ''
+    unit5: ''
+    unit6: ''
+    unit7: ''
+    unit8: ''
+    unit9: ''
+    update_time: '0.10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [480, 1912]
+    rotation: 0
+    state: enabled
 - name: qtgui_time_sink_x_1
   id: qtgui_time_sink_x
   parameters:
@@ -1541,47 +1820,6 @@ blocks:
     coordinate: [1360, 824.0]
     rotation: 0
     state: enabled
-- name: test_canal
-  id: channels_channel_model
-  parameters:
-    affinity: ''
-    alias: ''
-    block_tags: 'True'
-    comment: ''
-    epsilon: '1.0'
-    freq_offset: 8000/samp_rate
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    noise_voltage: '0.01'
-    seed: '0'
-    taps: '[1, 0.2, 0.3j, 0.1]'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1400, 300]
-    rotation: 0
-    state: enabled
-- name: test_delay
-  id: blocks_delay
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    delay: '437'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_ports: '1'
-    showports: 'False'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1300, 300]
-    rotation: 0
-    state: enabled
 - name: virtual_sink_0
   id: virtual_sink
   parameters:
@@ -1657,7 +1895,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [376, 568.0]
+    coordinate: [1584, 1688]
     rotation: 0
     state: enabled
 - name: virtual_sink_6
@@ -1933,6 +2171,32 @@ blocks:
     coordinate: [256, 1408.0]
     rotation: 0
     state: enabled
+- name: virtual_source_canal
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: senal_ofdm
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1688]
+    rotation: 0
+    state: enabled
+- name: virtual_source_evm
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: const_recibida
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1928]
+    rotation: 0
+    state: enabled
 
 connections:
 - [analog_frequency_modulator_fc_0, '0', blocks_multiply_xx_0, '1']
@@ -1942,7 +2206,6 @@ connections:
 - [blocks_char_to_float_1, '0', qtgui_time_sink_x_1, '2']
 - [blocks_delay_1, '0', blocks_multiply_xx_0, '0']
 - [blocks_moving_average_xx_0, '0', qtgui_number_sink_1, '0']
-- [blocks_multiply_const_vxx_0, '0', blocks_throttle_0, '0']
 - [blocks_multiply_const_vxx_0, '0', virtual_sink_1, '0']
 - [blocks_multiply_xx_0, '0', digital_header_payload_demux_0, '0']
 - [blocks_repack_bits_bb_0, '0', digital_constellation_encoder_bc_0, '0']
@@ -1951,12 +2214,19 @@ connections:
 - [blocks_stream_to_tagged_stream_0, '0', digital_packet_headergenerator_bb_0, '0']
 - [blocks_sub_xx_0, '0', qtgui_time_sink_x_1, '1']
 - [blocks_tagged_stream_mux_0, '0', virtual_sink_0, '0']
-- [blocks_throttle_0, '0', test_delay, '0']
+- [blocks_throttle_0, '0', canal_sin_tags, '0']
 - [blocks_uchar_to_float_0, '0', blocks_moving_average_xx_0, '0']
 - [blocks_unpack_k_bits_bb_0, '0', blocks_uchar_to_float_0, '0']
 - [blocks_vector_source_x_0, '0', blocks_stream_to_tagged_stream_0, '0']
 - [blocks_vector_source_x_1, '0', virtual_sink_10, '0']
 - [blocks_xor_xx_0, '0', blocks_unpack_k_bits_bb_0, '0']
+- [canal_cfo, '0', canal_suma, '0']
+- [canal_ganancia_rx, '0', virtual_sink_5, '0']
+- [canal_multicamino, '0', canal_cfo, '0']
+- [canal_retardo, '0', canal_multicamino, '0']
+- [canal_ruido, '0', canal_suma, '1']
+- [canal_sin_tags, '0', canal_retardo, '0']
+- [canal_suma, '0', canal_ganancia_rx, '0']
 - [digital_chunks_to_symbols_xx_0, '0', blocks_tagged_stream_mux_0, '0']
 - [digital_constellation_decoder_cb_0, '0', blocks_repack_bits_bb_1, '0']
 - [digital_constellation_decoder_cb_0_0, '0', digital_packet_headerparser_b_0, '0']
@@ -1979,8 +2249,7 @@ connections:
 - [fft_vxx_0, '0', digital_ofdm_cyclic_prefixer_0, '0']
 - [fft_vxx_1, '0', digital_ofdm_frame_equalizer_vcvc_0, '0']
 - [fft_vxx_2, '0', digital_ofdm_chanest_vcvc_0_0, '0']
-- [test_canal, '0', virtual_sink_5, '0']
-- [test_delay, '0', test_canal, '0']
+- [medicion_evm, '0', qtgui_number_sink_evm, '0']
 - [virtual_source_0, '0', digital_ofdm_carrier_allocator_cvc_0, '0']
 - [virtual_source_0_0_0, '0', qtgui_freq_sink_x_0, '0']
 - [virtual_source_1, '0', digital_constellation_decoder_cb_0, '0']
@@ -1999,6 +2268,8 @@ connections:
 - [virtual_source_7, '0', fec_ber_bf_0, '0']
 - [virtual_source_8, '0', fft_vxx_2, '0']
 - [virtual_source_9, '0', digital_constellation_decoder_cb_0_0, '0']
+- [virtual_source_canal, '0', blocks_throttle_0, '0']
+- [virtual_source_evm, '0', medicion_evm, '0']
 
 metadata:
   file_format: 1
