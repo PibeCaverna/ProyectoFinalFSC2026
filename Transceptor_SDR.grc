@@ -430,15 +430,13 @@ blocks:
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_0
-  id: blocks_char_to_float
+  id: blocks_uchar_to_float
   parameters:
     affinity: ''
     alias: ''
     comment: ''
     maxoutbuf: '0'
     minoutbuf: '0'
-    scale: '1'
-    vlen: '1'
   states:
     bus_sink: false
     bus_source: false
@@ -447,15 +445,13 @@ blocks:
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_1
-  id: blocks_char_to_float
+  id: blocks_uchar_to_float
   parameters:
     affinity: ''
     alias: ''
     comment: ''
     maxoutbuf: '0'
     minoutbuf: '0'
-    scale: '1'
-    vlen: '1'
   states:
     bus_sink: false
     bus_source: false
@@ -890,10 +886,11 @@ blocks:
     affinity: ''
     alias: ''
     comment: "Separa portadoras y clasifica pilotos\nCorrige fases y ganancias para\
-      \ aproximar\na la constelaci\xF3n"
+      \ aproximar\na la constelaci\xF3n\nsimpledfe con salida suave: corrige el giro\
+      \ de fase\nque deja el CFO residual del S&C a lo largo de la trama"
     cp_len: prefixsamples
-    equalizer: digital.ofdm_equalizer_static(fftn, (dato_idx,), (piloto_idx,), (piloto_valores,),
-      1, True)
+    equalizer: digital.ofdm_equalizer_simpledfe(fftn, constelacion.base(), (dato_idx,),
+      (piloto_idx,), (piloto_valores,), 1, 0.1, True, True)
     fft_len: fftn
     fixed_frame_len: '0'
     len_tag_key: '"frame_len"'
@@ -1028,6 +1025,26 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [712, 1528.0]
+    rotation: 0
+    state: enabled
+- name: encoder_ref_const
+  id: digital_constellation_encoder_bc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Referencia propia (no sale del TX):
+
+      si el RX se queda sin tramas, el
+
+      sink no frena al transmisor'
+    constellation: constelacion
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [864, 1080.0]
     rotation: 0
     state: enabled
 - name: fec_ber_bf_0
@@ -1535,7 +1552,7 @@ blocks:
     marker9: '-1'
     name: '"Entrada vs Salida"'
     nconnections: '3'
-    size: '800'
+    size: 2*paqueten
     srate: samp_rate
     stemplot: 'False'
     style1: '3'
@@ -1553,7 +1570,7 @@ blocks:
     tr_level: '0.0'
     tr_mode: qtgui.TRIG_MODE_TAG
     tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_tag: '"rx_frame_len"'
+    tr_tag: '"packet_len"'
     type: float
     update_time: '0.10'
     width1: '1'
@@ -1575,6 +1592,26 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [1400, 904.0]
+    rotation: 0
+    state: enabled
+- name: repack_ref_const
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_LSB_FIRST
+    k: '8'
+    l: bps
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [664, 1072.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -1705,19 +1742,6 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [1168, 1656.0]
-    rotation: 0
-    state: enabled
-- name: virtual_sink_9
-  id: virtual_sink
-  parameters:
-    alias: ''
-    comment: ''
-    stream_id: simbolos_payload
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [992, 392.0]
     rotation: 0
     state: enabled
 - name: virtual_source_0
@@ -1876,19 +1900,6 @@ blocks:
     coordinate: [1024, 1144.0]
     rotation: 0
     state: enabled
-- name: virtual_source_6
-  id: virtual_source
-  parameters:
-    alias: ''
-    comment: ''
-    stream_id: simbolos_payload
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1024, 1080.0]
-    rotation: 0
-    state: enabled
 - name: virtual_source_7
   id: virtual_source
   parameters:
@@ -1928,6 +1939,19 @@ blocks:
     coordinate: [256, 1528.0]
     rotation: 0
     state: enabled
+- name: virtual_source_ref_const
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: dato_ref
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [464, 1080.0]
+    rotation: 0
+    state: enabled
 
 connections:
 - [analog_frequency_modulator_fc_0, '0', blocks_multiply_xx_0, '1']
@@ -1955,7 +1979,6 @@ connections:
 - [digital_constellation_decoder_cb_0, '0', blocks_repack_bits_bb_1, '0']
 - [digital_constellation_decoder_cb_0_0, '0', digital_packet_headerparser_b_0, '0']
 - [digital_constellation_encoder_bc_0, '0', blocks_tagged_stream_mux_0, '1']
-- [digital_constellation_encoder_bc_0, '0', virtual_sink_9, '0']
 - [digital_header_payload_demux_0, '0', virtual_sink_7, '0']
 - [digital_header_payload_demux_0, '1', virtual_sink_7_0, '0']
 - [digital_ofdm_carrier_allocator_cvc_0, '0', fft_vxx_0, '0']
@@ -1969,11 +1992,13 @@ connections:
 - [digital_ofdm_sync_sc_cfb_0, '1', digital_header_payload_demux_0, '1']
 - [digital_packet_headergenerator_bb_0, '0', digital_chunks_to_symbols_xx_0, '0']
 - [digital_packet_headerparser_b_0, header_data, digital_header_payload_demux_0, header_data]
+- [encoder_ref_const, '0', qtgui_const_sink_x_0, '0']
 - [fec_ber_bf_0, '0', qtgui_number_sink_0, '0']
 - [fft_vxx_0, '0', digital_ofdm_cyclic_prefixer_0, '0']
 - [fft_vxx_1, '0', digital_ofdm_frame_equalizer_vcvc_0, '0']
 - [fft_vxx_2, '0', digital_ofdm_chanest_vcvc_0_0, '0']
 - [iio_pluto_source_0, '0', virtual_sink_5, '0']
+- [repack_ref_const, '0', encoder_ref_const, '0']
 - [virtual_source_0, '0', digital_ofdm_carrier_allocator_cvc_0, '0']
 - [virtual_source_0_0_0, '0', qtgui_freq_sink_x_0, '0']
 - [virtual_source_1, '0', digital_constellation_decoder_cb_0, '0']
@@ -1988,10 +2013,10 @@ connections:
 - [virtual_source_4_0_0, '0', blocks_delay_1, '0']
 - [virtual_source_4_0_0, '0', digital_ofdm_sync_sc_cfb_0, '0']
 - [virtual_source_5, '0', qtgui_const_sink_x_0, '1']
-- [virtual_source_6, '0', qtgui_const_sink_x_0, '0']
 - [virtual_source_7, '0', fec_ber_bf_0, '0']
 - [virtual_source_8, '0', fft_vxx_2, '0']
 - [virtual_source_9, '0', digital_constellation_decoder_cb_0_0, '0']
+- [virtual_source_ref_const, '0', repack_ref_const, '0']
 
 metadata:
   file_format: 1
