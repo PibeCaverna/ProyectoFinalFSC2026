@@ -401,7 +401,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [272, 640.0]
+    coordinate: [296, 688.0]
     rotation: 0
     state: enabled
 - name: analog_random_source_x_0
@@ -439,7 +439,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [512, 584.0]
+    coordinate: [512, 632.0]
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_0
@@ -456,7 +456,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 912.0]
+    coordinate: [1040, 1064.0]
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_1
@@ -473,7 +473,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 968.0]
+    coordinate: [1040, 1128.0]
     rotation: 0
     state: enabled
 - name: blocks_keep_m_in_n_0
@@ -492,7 +492,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 744.0]
+    coordinate: [208, 856.0]
     rotation: 0
     state: enabled
 - name: blocks_multiply_const_vxx_0
@@ -529,7 +529,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [608, 592.0]
+    coordinate: [608, 640.0]
     rotation: 0
     state: enabled
 - name: blocks_repack_bits_bb_0
@@ -569,7 +569,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [432, 888.0]
+    coordinate: [432, 1056.0]
     rotation: 0
     state: enabled
 - name: blocks_stream_to_tagged_stream_0
@@ -610,7 +610,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [368, 768.0]
+    coordinate: [368, 880.0]
     rotation: 0
     state: enabled
 - name: blocks_sub_xx_0
@@ -628,7 +628,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1240, 928.0]
+    coordinate: [1240, 1088.0]
     rotation: 0
     state: enabled
 - name: blocks_throttle2_0
@@ -665,7 +665,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 896.0]
+    coordinate: [208, 1064.0]
     rotation: 0
     state: enabled
 - name: digital_constellation_encoder_bc_0
@@ -698,7 +698,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1280, 672.0]
+    coordinate: [1184, 728.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_carrier_allocator_cvc_0
@@ -742,7 +742,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [760, 736.0]
+    coordinate: [760, 848.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_cyclic_prefixer_0
@@ -784,7 +784,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1032, 720.0]
+    coordinate: [1032, 832.0]
     rotation: 0
     state: enabled
 - name: digital_ofdm_serializer_vcc_0
@@ -808,7 +808,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1256, 744.0]
+    coordinate: [1256, 856.0]
     rotation: 0
     state: enabled
 - name: fec_ber_bf_0
@@ -826,7 +826,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1200, 576.0]
+    coordinate: [1200, 616.0]
     rotation: 0
     state: enabled
 - name: fft_vxx_0
@@ -868,7 +868,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [544, 728.0]
+    coordinate: [544, 840.0]
     rotation: 0
     state: enabled
 - name: interp_fir_filter_xxx_0
@@ -887,7 +887,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [272, 568.0]
+    coordinate: [272, 616.0]
     rotation: 0
     state: enabled
 - name: qtgui_const_sink_x_0
@@ -979,7 +979,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [624, 976.0]
+    coordinate: [272, 1208.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0
@@ -1060,7 +1060,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1184, 1040.0]
+    coordinate: [1352, 1200.0]
     rotation: 0
     state: enabled
 - name: qtgui_number_sink_0
@@ -1123,7 +1123,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1480, 584.0]
+    coordinate: [1472, 608.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_1
@@ -1220,7 +1220,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1384, 912.0]
+    coordinate: [1384, 1072.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -1259,7 +1259,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [632, 896.0]
+    coordinate: [640, 1064.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_3
@@ -1272,7 +1272,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1480, 760.0]
+    coordinate: [1480, 872.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_4
@@ -1298,7 +1298,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [792, 592.0]
+    coordinate: [776, 640.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_6
@@ -1311,7 +1311,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 960.0]
+    coordinate: [224, 1128.0]
     rotation: 0
     state: enabled
 - name: virtual_source_0
@@ -1337,7 +1337,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 576.0]
+    coordinate: [16, 624.0]
     rotation: 0
     state: enabled
 - name: virtual_source_0_0_0
@@ -1350,7 +1350,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [928, 1032.0]
+    coordinate: [1112, 1208.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1
@@ -1363,7 +1363,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 896.0]
+    coordinate: [16, 1064.0]
     rotation: 0
     state: enabled
 - name: virtual_source_2
@@ -1376,7 +1376,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [824, 912.0]
+    coordinate: [872, 1064.0]
     rotation: 0
     state: enabled
 - name: virtual_source_3
@@ -1389,7 +1389,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [824, 968.0]
+    coordinate: [824, 1128.0]
     rotation: 0
     state: enabled
 - name: virtual_source_3_0
@@ -1402,7 +1402,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [912, 616.0]
+    coordinate: [912, 664.0]
     rotation: 0
     state: enabled
 - name: virtual_source_4
@@ -1415,7 +1415,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [16, 760.0]
+    coordinate: [16, 872.0]
     rotation: 0
     state: enabled
 - name: virtual_source_4_0
@@ -1428,7 +1428,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [928, 1088.0]
+    coordinate: [1128, 1264.0]
     rotation: 0
     state: enabled
 - name: virtual_source_5
@@ -1441,7 +1441,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 1024.0]
+    coordinate: [24, 1272.0]
     rotation: 0
     state: enabled
 - name: virtual_source_5_1
@@ -1454,7 +1454,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1080, 664.0]
+    coordinate: [928, 720.0]
     rotation: 0
     state: enabled
 - name: virtual_source_6
@@ -1467,7 +1467,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 960.0]
+    coordinate: [16, 1208.0]
     rotation: 0
     state: enabled
 - name: virtual_source_7
@@ -1480,7 +1480,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [912, 560.0]
+    coordinate: [976, 608.0]
     rotation: 0
     state: enabled
 
