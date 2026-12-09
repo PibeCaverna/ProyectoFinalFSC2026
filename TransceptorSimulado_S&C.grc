@@ -1856,6 +1856,45 @@ blocks:
     coordinate: [0, 936.0]
     rotation: 0
     state: enabled
+- name: validador_header
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nValidador de header OFDM\n\nSe ubica entre el Packet Header\
+      \ Parser y el Header/Payload Demux.\nEl CRC del header es de 8 bits: de cada\
+      \ 256 headers falsos (disparos del S&C\nsobre ruido, tonos o interferencia)\
+      \ uno pasa como valido, con un largo\ncualquiera. Con ese largo el demux pide\
+      \ mas lugar del que tiene su buffer,\nse cae su hilo y se traba todo el flowgraph.\n\
+      \nComo todas las tramas de este proyecto tienen el mismo largo, solo se deja\n\
+      pasar un header si su frame_len coincide con el esperado; a cualquier otro\n\
+      se le responde #f y el demux lo descarta.\n\"\"\"\nimport pmt\nfrom gnuradio\
+      \ import gr\n\n\nclass blk(gr.basic_block):\n    def __init__(self, frame_len_esperado=8):\n\
+      \        gr.basic_block.__init__(self, name='Validador de header', in_sig=None,\
+      \ out_sig=None)\n        self.frame_len_esperado = int(frame_len_esperado)\n\
+      \        self.rechazados = 0\n        self.message_port_register_in(pmt.intern('in'))\n\
+      \        self.message_port_register_out(pmt.intern('out'))\n        self.set_msg_handler(pmt.intern('in'),\
+      \ self.handle_msg)\n\n    def handle_msg(self, msg):\n        valido = False\n\
+      \        if pmt.is_dict(msg):\n            frame_len = pmt.dict_ref(msg, pmt.intern('frame_len'),\
+      \ pmt.PMT_NIL)\n            valido = pmt.is_integer(frame_len) and pmt.to_long(frame_len)\
+      \ == self.frame_len_esperado\n            if not valido:\n                self.rechazados\
+      \ += 1\n        # el demux espera exactamente una respuesta por header\n   \
+      \     self.message_port_pub(pmt.intern('out'), msg if valido else pmt.PMT_F)\n"
+    affinity: ''
+    alias: ''
+    comment: 'Descarta headers falsos que pasaron el CRC
+
+      (si no, el demux se cae y se traba todo)'
+    frame_len_esperado: n_ofdm_sym
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('Validador de header', 'blk', [('frame_len_esperado', '8')], [('in',
+      'message', 1)], [('out', 'message', 1)], '', ['frame_len_esperado'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [952, 1472.0]
+    rotation: 0
+    state: enabled
 - name: virtual_sink_0
   id: virtual_sink
   parameters:
@@ -2266,7 +2305,7 @@ connections:
 - [digital_ofdm_sync_sc_cfb_0, '0', analog_frequency_modulator_fc_0, '0']
 - [digital_ofdm_sync_sc_cfb_0, '1', digital_header_payload_demux_0, '1']
 - [digital_packet_headergenerator_bb_0, '0', digital_chunks_to_symbols_xx_0, '0']
-- [digital_packet_headerparser_b_0, header_data, digital_header_payload_demux_0, header_data]
+- [digital_packet_headerparser_b_0, header_data, validador_header, in]
 - [encoder_ref_const, '0', qtgui_const_sink_x_0, '0']
 - [fec_ber_bf_0, '0', qtgui_number_sink_0, '0']
 - [fft_vxx_0, '0', digital_ofdm_cyclic_prefixer_0, '0']
@@ -2274,6 +2313,7 @@ connections:
 - [fft_vxx_2, '0', digital_ofdm_chanest_vcvc_0_0, '0']
 - [medicion_evm, '0', qtgui_number_sink_evm, '0']
 - [repack_ref_const, '0', encoder_ref_const, '0']
+- [validador_header, out, digital_header_payload_demux_0, header_data]
 - [virtual_source_0, '0', digital_ofdm_carrier_allocator_cvc_0, '0']
 - [virtual_source_0_0_0, '0', qtgui_freq_sink_x_0, '0']
 - [virtual_source_1, '0', digital_constellation_decoder_cb_0, '0']
