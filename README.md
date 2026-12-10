@@ -179,6 +179,24 @@ transmisor queda frenado para siempre. Para evitarlo:
 4. El enlace anda cuando el *Espectro RX* muestra una meseta como la del TX, la
    constelación tiene 4 nubes y la BER se mueve.
 
+## Etapa 4: Testbench automático
+`testbench/testbench_ofdm.py` corre `TransceptorSimulado_S&C.grc` y
+`Transceptor_SDR.grc` sin GUI y mide BER (alineada por `packet_num`), bits
+comparados, errores, tramas perdidas, EVM y constelaciones antes y después del
+ecualizador para QPSK y 16-QAM. Instrucciones en `testbench/README.md`, inventario
+de mediciones en `MEDICIONES.md` y resultados en `resultados/sim` y
+`resultados/diag`.
+
+Hallazgos de la simulación (canal multicamino + AWGN, CFO 0, 2000 tramas por punto):
+- Se pierde entre 4 y 8 % de las tramas aun sin ruido: las tramas van pegadas y
+  cuando el disparo del S&C se adelanta una muestra el demux ya está cortando la
+  trama anterior. Con 20 muestras de silencio entre tramas (`burst_shaper`) las
+  pérdidas son 0.
+- QPSK llega a BER 10⁻³ con Es/N0 ≈ 16,8 dB y 16-QAM con ≈ 25,6 dB: unos 4,4 y
+  6,5 dB peor que la teoría con canal conocido.
+- Después del S&C queda un CFO residual de ~70–80 Hz rms. El `simpledfe` lo
+  sigue en QPSK, pero en 16-QAM el EVM crece a lo largo de la trama.
+
 ### Pendiente
 - Prueba con los Plutos (cableada e inalámbrica).
 - Etapa 4: curva de BER vs SNR contra la teórica de QPSK y comparación con

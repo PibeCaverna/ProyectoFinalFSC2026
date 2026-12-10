@@ -1,0 +1,18 @@
+{
+  "ventana_fft_adelantada_muestras_media": 9.157574264344241,
+  "retardo_grupo_multicamino_muestras": 0.09862985456247847,
+  "ventana_fft_adelantada_sin_multicamino_muestras": 9.058944409781763,
+  "ventana_fft_adelantada_muestras_std": 0.5834091469943707,
+  "ventana_fft_adelantada_histograma": {
+    "8": 38,
+    "9": 198,
+    "10": 49,
+    "11": 3
+  },
+  "pendiente_fase_media_grados_por_subportadora": -51.51135523693635,
+  "fase_comun_por_trama_dispersion_grados": 91.29498016807203,
+  "correlacion_modulo_medido_vs_multicamino": 0.9999911447686859,
+  "ganancia_media_medida": 1.194937746638721,
+  "ganancia_media_teorica": 1.1984286317350719,
+  "tramas": 288
+}

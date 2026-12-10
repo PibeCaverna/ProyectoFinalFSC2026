@@ -1,0 +1,4 @@
+_build/
+capturas/
+*.c64
+__pycache__/
