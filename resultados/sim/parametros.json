@@ -1,0 +1,133 @@
+{
+  "modo": "sim",
+  "fecha": "20261210_103054",
+  "git": "a0651d2",
+  "gnuradio": "3.10.9.2",
+  "argumentos": {
+    "modo": "sim",
+    "bps": [
+      2,
+      4
+    ],
+    "esn0": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "noise_amp": [
+      0.025,
+      0.04,
+      0.06
+    ],
+    "cfo": 0.0,
+    "tramas": 2000,
+    "esn0_constelacion": 24.0,
+    "trama_constelacion": 100,
+    "salida": "resultados/sim"
+  },
+  "puntas": {
+    "pre_eq": "fft_vxx_1:0",
+    "post_eq": "digital_ofdm_frame_equalizer_vcvc_0:0",
+    "simbolos": "digital_ofdm_serializer_vcc_0:0",
+    "bytes": "blocks_repack_bits_bb_1:0",
+    "trigger": "digital_ofdm_sync_sc_cfb_0:1"
+  },
+  "grc": "TransceptorSimulado_S&C.grc",
+  "parametros_grc": {
+    "fftn": 64,
+    "subcarryn": 48,
+    "subcarrypilon": 4,
+    "prefixsamples": 16,
+    "samp_rate": 1000000,
+    "frf": 2400000000,
+    "n_ofdm_sym": 8,
+    "paqueten": 96,
+    "dato_idx": [
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "piloto_idx": [
+      -21,
+      -7,
+      7,
+      21
+    ],
+    "piloto_valores": [
+      1,
+      1,
+      1,
+      -1
+    ],
+    "gain_tx": 0.25,
+    "gain_rx": 0.5,
+    "retardo_inicio": 437,
+    "noise_amp": 0.025,
+    "cfo": 0,
+    "bps": 2
+  },
+  "definiciones": {
+    "ebn0": "Es/N0 por subportadora / bps; Es/N0 = Ps*fftn/(n_uso*noise_amp^2), Ps medida a la salida de canal_cfo (antes del ruido). No incluye la perdida del CP.",
+    "ber": "errores/bits_comparados, solo tramas recibidas, alineadas por packet_num del header",
+    "tramas_perdidas": "tramas transmitidas (packet_num 0..N-1) que no salieron del RX",
+    "ber_control_vecina": "BER de cada trama contra el payload de la trama siguiente (~0.5 si la alineacion es correcta)",
+    "evm_pct": "EVM RMS de la salida del serializador contra los simbolos transmitidos"
+  },
+  "potencia_senal_calibrada": {
+    "QPSK": 0.07714806497097015,
+    "16-QAM": 0.07654673606157303
+  }
+}
