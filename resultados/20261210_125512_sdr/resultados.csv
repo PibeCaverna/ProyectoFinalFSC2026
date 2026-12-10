@@ -1,0 +1,13 @@
+modulacion,bps,uso,esn0_objetivo_db,ebn0_db,esn0_db,snr_tiempo_db,noise_amp,cfo_hz,att_tx_db,gain_rx_db,n_tramas_tx,tramas_esperadas,tramas_rx,tramas_perdidas,fraccion_perdidas,tramas_espurias,tramas_duplicadas,bits_comparados,errores,ber,tramas_con_error,ber_control_vecina,evm_pct,evm_decision_pct,snr_evm_db,evm_pre_eq_pct,evm_post_eq_trama_pct,ser_pre_eq,ser_post_eq,triggers_sc,headers_parseados,headers_crc_fallido,headers_validos,p_senal,semilla_ruido,captura,payload_fijo,duracion_s,trama_constelacion,limite_ejes,cfo_residual_rms_hz,cpe_fin_trama_rms_grados,experimento,variante,evm_primer_simbolo_pct,evm_ultimo_simbolo_pct
+QPSK,2,,,,,,,,10.0,40.0,,3572,2726,846,0.23684210526315788,0,0,2093568,13510,0.006453098251406212,2666,0.49990685757520176,31.061795458872467,26.893462551607744,10.15546888886249,,,,,3406,3288,562,2726,4.329808507463895e-05,,QPSK_att10.c64,False,3.0,,,,,,,,
+QPSK,2,,,,,,,,20.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,4326,3964,3950,0,0.5149556994438171,,QPSK_att20.c64,False,3.0,,,,,,,,
+QPSK,2,,,,,,,,30.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.423000526301621e-06,,QPSK_att30.c64,False,3.0,,,,,,,,
+QPSK,2,,,,,,,,40.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,156,156,155,0,9.392532774654683e-06,,QPSK_att40.c64,False,3.0,,,,,,,,
+QPSK,2,,,,,,,,50.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.0741865708041587e-06,,QPSK_att50.c64,False,3.0,,,,,,,,
+QPSK,2,,,,,,,,60.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.070653979695635e-06,,QPSK_att60.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,10.0,40.0,,1705,1323,382,0.22404692082111438,0,0,2032128,61568,0.030297304106827915,1323,0.4986925036218191,32.79394238079125,20.067199766810038,9.684127414521033,,,,,10749,10637,9279,1323,2.1633100914186798e-05,,16-QAM_att10.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,20.0,40.0,,1691,264,1427,0.84387936132466,0,0,405504,103638,0.2555782433712121,264,0.5008655894886364,94.61652519240585,36.63986532003419,0.4806601106305464,,,,,855,804,539,264,3.3903127132361988e-06,,16-QAM_att20.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,30.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.3376262586461962e-06,,16-QAM_att30.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,40.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.0571123993941e-06,,16-QAM_att40.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,50.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.0109266668223427e-06,,16-QAM_att50.c64,False,3.0,,,,,,,,
+16-QAM,4,,,,,,,,60.0,40.0,,0,0,0,nan,0,0,0,0,nan,0,nan,nan,nan,nan,,,,,0,0,0,0,1.040032657328993e-06,,16-QAM_att60.c64,False,3.0,,,,,,,,
