@@ -50,7 +50,7 @@ blocks:
   parameters:
     comment: "BPS de la constelaci\xF3n\nlos paquetes deben ser m\xFAltiplo de 6 *\
       \ este valor\n2 para QPSK, 4 para 16QAM"
-    value: '2'
+    value: '4'
   states:
     bus_sink: false
     bus_source: false
@@ -174,9 +174,9 @@ blocks:
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '0'
-    step: '0.01'
-    stop: '1'
-    value: '0.5'
+    step: '1'
+    stop: '60'
+    value: '20'
     widget: counter_slider
   states:
     bus_sink: false
@@ -506,7 +506,7 @@ blocks:
     alias: ''
     comment: "Normaliza la IFFT, dado \nque el bloque de FFT no lo hace\nTambi\xE9\
       n permite modificar la \nganancia entre 0 y 1"
-    const: gain_tx / n_uso**0.5
+    const: 0.25/ n_uso**0.5
     maxoutbuf: '0'
     minoutbuf: '0'
     type: complex
@@ -516,6 +516,24 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [896, 584.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_1
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: samp_rate/(3.141592653589793*fftn)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 1680.0]
     rotation: 0
     state: enabled
 - name: blocks_multiply_xx_0
@@ -1133,7 +1151,7 @@ blocks:
   parameters:
     affinity: ''
     alias: ''
-    attenuation1: '10.0'
+    attenuation1: '0'
     bandwidth: '20000000'
     buffer_size: '32768'
     comment: ''
@@ -1168,9 +1186,9 @@ blocks:
     fpass: '0'
     frequency: frf
     fstop: '0'
-    gain1: '''slow_attack'''
+    gain1: '''manual'''
     len_tag_key: ''
-    manual_gain1: '64'
+    manual_gain1: gain_rx
     maxoutbuf: '0'
     minoutbuf: '0'
     quadrature: 'True'
@@ -1578,6 +1596,69 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [984, 1520.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_number_sink_2
+  id: qtgui_number_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    avg: '0'
+    color1: ("black", "black")
+    color10: ("black", "black")
+    color2: ("black", "black")
+    color3: ("black", "black")
+    color4: ("black", "black")
+    color5: ("black", "black")
+    color6: ("black", "black")
+    color7: ("black", "black")
+    color8: ("black", "black")
+    color9: ("black", "black")
+    comment: ''
+    factor1: '1'
+    factor10: '1'
+    factor2: '1'
+    factor3: '1'
+    factor4: '1'
+    factor5: '1'
+    factor6: '1'
+    factor7: '1'
+    factor8: '1'
+    factor9: '1'
+    graph_type: qtgui.NUM_GRAPH_VERT
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    max: '5000'
+    min: '-5000'
+    name: '"Offset S&C"'
+    nconnections: '1'
+    type: float
+    unit1: ''
+    unit10: ''
+    unit2: ''
+    unit3: ''
+    unit4: ''
+    unit5: ''
+    unit6: ''
+    unit7: ''
+    unit8: ''
+    unit9: ''
+    update_time: '0.10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [728, 1648.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_1
@@ -2085,6 +2166,7 @@ connections:
 - [blocks_moving_average_xx_0, '0', qtgui_number_sink_1, '0']
 - [blocks_multiply_const_vxx_0, '0', iio_pluto_sink_0, '0']
 - [blocks_multiply_const_vxx_0, '0', virtual_sink_1, '0']
+- [blocks_multiply_const_vxx_1, '0', qtgui_number_sink_2, '0']
 - [blocks_multiply_xx_0, '0', digital_header_payload_demux_0, '0']
 - [blocks_repack_bits_bb_0, '0', digital_constellation_encoder_bc_0, '0']
 - [blocks_repack_bits_bb_1, '0', virtual_sink_2, '0']
@@ -2111,6 +2193,7 @@ connections:
 - [digital_ofdm_serializer_vcc_0, '0', virtual_sink_3, '0']
 - [digital_ofdm_serializer_vcc_0_0, '0', virtual_sink_8, '0']
 - [digital_ofdm_sync_sc_cfb_0, '0', analog_frequency_modulator_fc_0, '0']
+- [digital_ofdm_sync_sc_cfb_0, '0', blocks_multiply_const_vxx_1, '0']
 - [digital_ofdm_sync_sc_cfb_0, '1', digital_header_payload_demux_0, '1']
 - [digital_packet_headergenerator_bb_0, '0', digital_chunks_to_symbols_xx_0, '0']
 - [digital_packet_headerparser_b_0, header_data, validador_header, in]

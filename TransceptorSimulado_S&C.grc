@@ -50,7 +50,7 @@ blocks:
   parameters:
     comment: "BPS de la constelaci\xF3n\nlos paquetes deben ser m\xFAltiplo de 6 *\
       \ este valor\n2 para QPSK, 4 para 16QAM"
-    value: '2'
+    value: '4'
   states:
     bus_sink: false
     bus_source: false
