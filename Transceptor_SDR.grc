@@ -1177,7 +1177,7 @@ blocks:
     rfdc: 'True'
     samplerate: samp_rate
     type: fc32
-    uri: ip:192.168.36.67
+    uri: ip:192.168.39.194
   states:
     bus_sink: false
     bus_source: false
